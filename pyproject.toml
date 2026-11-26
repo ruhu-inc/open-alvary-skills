@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "open-alvary-skills"
 version = "1.0.0"
@@ -13,6 +17,9 @@ dev = [
   "pytest>=8.0",
   "pyyaml>=6.0",
 ]
+
+[tool.setuptools]
+py-modules = []
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

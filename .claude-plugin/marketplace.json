@@ -1,5 +1,6 @@
 {
   "name": "open-alvary",
+  "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
   "owner": {
     "name": "Ruhu, Inc.",
     "email": "hello@ruhu.ai"

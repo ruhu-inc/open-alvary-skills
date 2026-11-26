@@ -20,7 +20,7 @@ You can review or revoke connected AI apps at any time at [https://open.alvary.a
 
 This repository ships thin host manifests pointing to a single shared `skills/` directory and the hosted `https://api.open.alvary.ai/mcp` endpoint:
 
-- **Claude Code / Claude Cowork:** Install from this repository using `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, or follow the Claude steps at [https://open.alvary.ai/connect](https://open.alvary.ai/connect).
+- **Claude Code / Claude Cowork:** Run `/plugin install open-alvary --marketplace ruhu-inc/open-alvary-skills` (Claude Code 2.1.275+, uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`), or follow the Claude steps at [https://open.alvary.ai/connect](https://open.alvary.ai/connect).
 - **Codex:** Install using `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`.
 - **Antigravity:** Run `agy plugin install https://github.com/ruhu-inc/open-alvary-skills` (uses `plugin.json` and `mcp_config.json`).
 - **Gemini CLI:** Install as an extension using `gemini-extension.json`.
