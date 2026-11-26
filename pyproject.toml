@@ -1,0 +1,25 @@
+[project]
+name = "open-alvary-skills"
+version = "1.0.0"
+description = "Search and verify African legislation, treaties, and case law with Open Alvary."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27",
+  "jsonschema>=4.23",
+  "pytest>=8.0",
+  "pyyaml>=6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

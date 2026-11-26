@@ -1,0 +1,26 @@
+{
+  "name": "open-alvary",
+  "displayName": "Open Alvary",
+  "logo": "assets/logo.svg",
+  "version": "1.0.0",
+  "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
+  "author": {
+    "name": "Ruhu, Inc.",
+    "email": "hello@ruhu.ai",
+    "url": "https://open.alvary.ai"
+  },
+  "homepage": "https://open.alvary.ai/connect",
+  "repository": "https://github.com/ruhu-inc/open-alvary-skills",
+  "license": "MIT",
+  "keywords": [
+    "african-law",
+    "legislation",
+    "treaties",
+    "case-law",
+    "legal-research",
+    "citations",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./mcp.json"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "open-alvary",
+  "displayName": "Open Alvary",
+  "version": "1.0.0",
+  "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
+  "homepage": "https://open.alvary.ai/connect",
+  "repository": "https://github.com/ruhu-inc/open-alvary-skills",
+  "license": "MIT",
+  "author": {
+    "name": "Ruhu, Inc.",
+    "email": "hello@ruhu.ai",
+    "url": "https://open.alvary.ai"
+  },
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "african-law",
+    "legislation",
+    "treaties",
+    "case-law",
+    "legal-research",
+    "citations",
+    "mcp"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./mcp.json",
+  "suggestedPrompts": [
+    "What are the lawful bases for processing personal data under Nigeria's Data Protection Act 2023 (NDPA 2023)? Quote the relevant section and check its currentness.",
+    "Verify every statutory citation and exact quotation in my draft memo against Open Alvary and flag any repealed, amended, or paraphrased provisions.",
+    "What jurisdictions and instruments does Open Alvary currently cover, and which have cleared text versus records without a published text?"
+  ]
+}

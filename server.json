@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.alvary.open/open-alvary",
+  "title": "Open Alvary",
+  "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
+  "version": "1.0.0",
+  "websiteUrl": "https://open.alvary.ai/connect",
+  "repository": {
+    "url": "https://github.com/ruhu-inc/open-alvary-skills",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://open.alvary.ai/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://open.alvary.ai/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.open.alvary.ai/mcp"
+    }
+  ]
+}

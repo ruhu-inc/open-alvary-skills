@@ -1,0 +1,11 @@
+{
+  "name": "open-alvary",
+  "plugins": [
+    {
+      "name": "open-alvary",
+      "source": "./",
+      "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
+      "version": "1.0.0"
+    }
+  ]
+}
