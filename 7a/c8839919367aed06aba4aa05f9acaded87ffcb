@@ -1,0 +1,18 @@
+.claude-plugin/marketplace.json
+  h_137cc690990511 3
+README.md
+  h_137cc690990511 23
+pyproject.toml
+  h_137cc690990511 1-4,21-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7ac8839919367aed06aba4aa05f9acaded87ffcb",
+  "prompts": {},
+  "humans": {
+    "h_137cc690990511": {
+      "author": "Ijidai Lassa <ijidai@cued.app>"
+    }
+  }
+}
