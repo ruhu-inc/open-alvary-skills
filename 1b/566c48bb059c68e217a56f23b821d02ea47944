@@ -1,0 +1,24 @@
+.codex-plugin/plugin.json
+  h_137cc690990511 6
+.gitignore
+  h_137cc690990511 4
+README.md
+  h_137cc690990511 23-29
+pyproject.toml
+  h_137cc690990511 2
+skills/best-practices/SKILL.md
+  h_137cc690990511 15,22
+tests/test_package.py
+  h_137cc690990511 187,192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1b566c48bb059c68e217a56f23b821d02ea47944",
+  "prompts": {},
+  "humans": {
+    "h_137cc690990511": {
+      "author": "Ijidai Lassa <ijidai@cued.app>"
+    }
+  }
+}
