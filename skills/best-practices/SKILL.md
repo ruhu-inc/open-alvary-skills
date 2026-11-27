@@ -12,13 +12,14 @@ Use this skill as the baseline rulebook whenever working with Open Alvary MCP to
 
 - Always call `get_coverage` before stating which jurisdictions, document classes, or counts of records Open Alvary holds.
 - Never assume Open Alvary holds every statute, regulation, treaty, or judgment in a jurisdiction.
-- Absence of search results or an `unavailable` response means Open Alvary does not hold or serve a matching public record — it never proves that a law does not exist.
+- Absence of search results or an `unavailable` response means Open Alvary does not hold or serve a matching public record within your plan's active jurisdictions — it never proves that a law does not exist.
 
 ## 2. Distinguish Cleared Text from Records Without a Published Text
 
 - Open Alvary holds two kinds of public records:
   - **Cleared text:** records whose full legal text has been cleared and published for open reading and verification.
   - **Records without a published text:** catalogue entries with bibliographic details, legal-status metadata, rights status, and links to the official source, without published full text.
+- Always refer to those entries in plain language as **records without a published text** (even when raw tool JSON uses an internal counter key), and never describe any plan or record class in shorthand that implies reduced rights or bulk reuse.
 - Records without a published text do not grant text reuse rights. When a relevant instrument is a record without a published text, direct the user to the official source link and do not reconstruct its wording from memory.
 
 ## 3. Grounding, Accuracy, and Official-Copy Rule

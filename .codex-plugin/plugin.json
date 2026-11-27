@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
   "skills": "./skills",
-  "mcp": "./mcp.json"
+  "mcpServers": "./mcp.json"
 }

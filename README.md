@@ -20,11 +20,13 @@ You can review or revoke connected AI apps at any time at [https://open.alvary.a
 
 This repository ships thin host manifests pointing to a single shared `skills/` directory and the hosted `https://api.open.alvary.ai/mcp` endpoint:
 
-- **Claude Code / Claude Cowork:** Run `/plugin install open-alvary --marketplace ruhu-inc/open-alvary-skills` (Claude Code 2.1.275+, uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`), or follow the Claude steps at [https://open.alvary.ai/connect](https://open.alvary.ai/connect).
-- **Codex:** Install using `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`.
-- **Antigravity:** Run `agy plugin install https://github.com/ruhu-inc/open-alvary-skills` (uses `plugin.json` and `mcp_config.json`).
-- **Gemini CLI:** Install as an extension using `gemini-extension.json`.
-- **Cursor:** Install using `.cursor-plugin/plugin.json` and `mcp.json`.
+- **Claude Code:** Run `/plugin install open-alvary --marketplace ruhu-inc/open-alvary-skills` (Claude Code 2.1.275+, uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`), or follow the Claude steps at [https://open.alvary.ai/connect](https://open.alvary.ai/connect).
+- **Codex:** Install using `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, or run `codex mcp add open-alvary --url https://api.open.alvary.ai/mcp`.
+- **Additional host manifests (preview, pending live verification):**
+  - **Antigravity:** `agy plugin install https://github.com/ruhu-inc/open-alvary-skills` (uses `plugin.json` and `mcp.json`; standalone `mcp_config.json` is also included).
+  - **Claude Cowork:** Uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+  - **Gemini CLI:** Uses `gemini-extension.json`.
+  - **Cursor:** Uses `.cursor-plugin/plugin.json` and `mcp.json`.
 - **Custom MCP clients:** Point any Streamable HTTP MCP client at `https://api.open.alvary.ai/mcp` (see [https://open.alvary.ai/docs/ai-tools](https://open.alvary.ai/docs/ai-tools)).
 
 ## Included Agent Skills

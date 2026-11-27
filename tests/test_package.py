@@ -184,12 +184,12 @@ def test_host_compatibility_manifests_parity() -> None:
     ]
 
     codex_plugin = _load_json(ROOT / ".codex-plugin" / "plugin.json")
-    assert set(codex_plugin) >= {"name", "version", "description", "skills", "mcp"}
+    assert set(codex_plugin) >= {"name", "version", "description", "skills", "mcpServers"}
     assert codex_plugin["name"] == EXPECTED_NAME
     assert codex_plugin["version"] == EXPECTED_VERSION
     assert codex_plugin["description"] == shared_description
     assert codex_plugin["skills"] == "./skills"
-    assert codex_plugin["mcp"] == "./mcp.json"
+    assert codex_plugin["mcpServers"] == "./mcp.json"
 
     agents_marketplace = _load_json(ROOT / ".agents" / "plugins" / "marketplace.json")
     assert agents_marketplace["name"] == EXPECTED_NAME
