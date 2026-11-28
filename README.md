@@ -55,5 +55,6 @@ python -m venv .venv
 ## Support & License
 
 - Documentation: [https://open.alvary.ai/docs/ai-tools](https://open.alvary.ai/docs/ai-tools)
+- Privacy policy: [https://open.alvary.ai/privacy](https://open.alvary.ai/privacy)
 - Contact: `hello@ruhu.ai`
 - License: [MIT](LICENSE)

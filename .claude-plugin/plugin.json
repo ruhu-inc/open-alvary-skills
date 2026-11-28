@@ -8,6 +8,7 @@
     "url": "https://open.alvary.ai"
   },
   "homepage": "https://open.alvary.ai/connect",
+  "privacyPolicyUrl": "https://open.alvary.ai/privacy",
   "repository": "https://github.com/ruhu-inc/open-alvary-skills",
   "license": "MIT",
   "skills": "./skills",
