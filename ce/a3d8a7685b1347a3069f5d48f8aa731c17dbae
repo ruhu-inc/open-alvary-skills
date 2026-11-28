@@ -1,0 +1,28 @@
+claude-plugin/.claude-plugin/plugin.json
+  h_137cc690990511 1-16
+claude-plugin/.mcp.json
+  h_137cc690990511 1-8
+claude-plugin/LICENSE
+  h_137cc690990511 1-21
+claude-plugin/README.md
+  h_137cc690990511 1-39
+claude-plugin/skills/best-practices/SKILL.md
+  h_137cc690990511 1-61
+claude-plugin/skills/legal-research/SKILL.md
+  h_137cc690990511 1-59
+claude-plugin/skills/verify-citations/SKILL.md
+  h_137cc690990511 1-60
+tests/test_package.py
+  h_137cc690990511 233-261,369-371
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cea3d8a7685b1347a3069f5d48f8aa731c17dbae",
+  "prompts": {},
+  "humans": {
+    "h_137cc690990511": {
+      "author": "Ijidai Lassa <ijidai@cued.app>"
+    }
+  }
+}
