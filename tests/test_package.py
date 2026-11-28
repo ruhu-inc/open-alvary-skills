@@ -131,6 +131,9 @@ def test_root_manifests_and_shared_metadata() -> None:
         "mcpServers": {
             "open-alvary": {
                 "httpUrl": MCP_ENDPOINT,
+                "headers": {
+                    "Authorization": "Bearer ${OPEN_ALVARY_API_KEY}",
+                },
             }
         },
     }

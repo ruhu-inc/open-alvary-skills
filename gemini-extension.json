@@ -4,7 +4,10 @@
   "description": "Search and verify African legislation, treaties, and case law with Open Alvary.",
   "mcpServers": {
     "open-alvary": {
-      "httpUrl": "https://api.open.alvary.ai/mcp"
+      "httpUrl": "https://api.open.alvary.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${OPEN_ALVARY_API_KEY}"
+      }
     }
   }
 }

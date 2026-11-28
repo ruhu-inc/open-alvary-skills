@@ -24,8 +24,8 @@ This repository ships thin host manifests pointing to a single shared `skills/` 
 - **Codex:** Install using `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, or run `codex mcp add open-alvary --url https://api.open.alvary.ai/mcp`.
 - **Antigravity:** Run `agy plugin install https://github.com/ruhu-inc/open-alvary-skills` (uses `plugin.json` and `mcp.json`; standalone `mcp_config.json` is also included).
 - **Additional host manifests (preview, pending live verification):**
+  - **Gemini CLI:** Create a free Starter API key at [https://open.alvary.ai/console/access](https://open.alvary.ai/console/access), set `export OPEN_ALVARY_API_KEY=YOUR_API_KEY`, and run `gemini extensions install https://github.com/ruhu-inc/open-alvary-skills` (uses `gemini-extension.json` and loads all three skills; Gemini CLI does not yet support OAuth CIMD).
   - **Claude Cowork:** Uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
-  - **Gemini CLI:** Uses `gemini-extension.json`.
   - **Cursor:** Uses `.cursor-plugin/plugin.json` and `mcp.json`.
 - **Custom MCP clients:** Point any Streamable HTTP MCP client at `https://api.open.alvary.ai/mcp` (see [https://open.alvary.ai/docs/ai-tools](https://open.alvary.ai/docs/ai-tools)).
 
