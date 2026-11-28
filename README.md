@@ -22,8 +22,8 @@ This repository ships thin host manifests pointing to a single shared `skills/` 
 
 - **Claude Code:** Run `/plugin install open-alvary --marketplace ruhu-inc/open-alvary-skills` (Claude Code 2.1.275+, uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`), or follow the Claude steps at [https://open.alvary.ai/connect](https://open.alvary.ai/connect).
 - **Codex:** Install using `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, or run `codex mcp add open-alvary --url https://api.open.alvary.ai/mcp`.
+- **Antigravity:** Run `agy plugin install https://github.com/ruhu-inc/open-alvary-skills` (uses `plugin.json` and `mcp.json`; standalone `mcp_config.json` is also included).
 - **Additional host manifests (preview, pending live verification):**
-  - **Antigravity:** `agy plugin install https://github.com/ruhu-inc/open-alvary-skills` (uses `plugin.json` and `mcp.json`; standalone `mcp_config.json` is also included).
   - **Claude Cowork:** Uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
   - **Gemini CLI:** Uses `gemini-extension.json`.
   - **Cursor:** Uses `.cursor-plugin/plugin.json` and `mcp.json`.
