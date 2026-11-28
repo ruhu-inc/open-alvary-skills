@@ -1,0 +1,39 @@
+# Open Alvary Plugin for Claude
+
+Search and verify African legislation, treaties, regional instruments, and case law inside Claude using the hosted [Open Alvary](https://open.alvary.ai) read-only MCP server and three companion legal research skills.
+
+For setup instructions and account settings, visit **[https://open.alvary.ai/connect](https://open.alvary.ai/connect)**.
+
+## Install in Claude Code
+
+```text
+/plugin install open-alvary --marketplace ruhu-inc/open-alvary-skills
+```
+
+## Before You Connect
+
+1. **Create a free Starter account** at [https://open.alvary.ai/console](https://open.alvary.ai/console).
+2. **Choose your active jurisdiction** under **Plan and limits** at [https://open.alvary.ai/console/access](https://open.alvary.ai/console/access). The free Starter plan covers one active jurisdiction (Nigeria by default) plus continental and regional instruments (`aa-*`), with up to 60 requests per minute and 4 concurrent requests.
+3. **Sign in via OAuth** when Claude connects to `https://api.open.alvary.ai/mcp`. You can review or revoke connected AI apps at any time at [https://open.alvary.ai/console/apps](https://open.alvary.ai/console/apps).
+
+## Included Skills
+
+| Skill | Purpose |
+|---|---|
+| `best-practices` | Shared rulebook and orientation: coverage checks, cleared text vs. records without a published text, withdrawal handling, Starter jurisdiction notices, rate-limit pacing, and routing. |
+| `legal-research` | Multi-step workflow for researching African statutes, regulations, treaties, regional instruments, and case law with currentness, relationship, and language-authority checks. |
+| `verify-citations` | Rate-limit-aware workflow for auditing citations, exact quotations, and legal status in an existing memo, brief, or contract using six fixed verification statuses. |
+
+## Important Boundaries
+
+- **Official published copy always prevails:** Open Alvary is a read-only public legal catalogue. Always verify consequential legal positions against the official gazetted or court-published copy.
+- **Cleared text vs. records without a published text:** Some catalogued records include openly redistributable cleared text, while others are records without a published text (metadata, rights status, and official links only). Absence of a published text does not grant reuse rights.
+- **Not legal advice:** Open Alvary tools and skills provide verified legal text, metadata, and provenance — never legal advice.
+- **Targeted retrieval only:** Retrieve only the specific provisions needed to answer a question rather than harvesting an entire statute section by section.
+
+## Support & License
+
+- Documentation: [https://open.alvary.ai/docs/ai-tools](https://open.alvary.ai/docs/ai-tools)
+- Privacy policy: [https://open.alvary.ai/privacy](https://open.alvary.ai/privacy)
+- Contact: `hello@ruhu.ai`
+- License: [MIT](LICENSE)

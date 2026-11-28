@@ -230,6 +230,35 @@ def test_host_compatibility_manifests_parity() -> None:
     assert cursor_plugin["skills"] == "./skills"
     assert cursor_plugin["mcpServers"] == "./mcp.json"
 
+    # Dedicated Claude Directory subfolder stays in sync with root skills & endpoint
+    cd_root = ROOT / "claude-plugin"
+    cd_plugin = _load_json(cd_root / ".claude-plugin" / "plugin.json")
+    assert cd_plugin["name"] == EXPECTED_NAME
+    assert cd_plugin["version"] == EXPECTED_VERSION
+    assert cd_plugin["description"] == shared_description
+    assert cd_plugin["homepage"] == HOMEPAGE
+    assert cd_plugin["privacyPolicyUrl"] == "https://open.alvary.ai/privacy"
+    assert cd_plugin["repository"] == REPO_URL
+    assert cd_plugin["license"] == "MIT"
+    assert cd_plugin["skills"] == "./skills"
+    assert cd_plugin["mcpServers"] == "./.mcp.json"
+
+    cd_mcp = _load_json(cd_root / ".mcp.json")
+    assert cd_mcp == {
+        "mcpServers": {
+            "open-alvary": {
+                "type": "http",
+                "url": MCP_ENDPOINT,
+            }
+        }
+    }
+    for skill_name in SKILL_NAMES:
+        assert (cd_root / "skills" / skill_name / "SKILL.md").read_bytes() == (
+            ROOT / "skills" / skill_name / "SKILL.md"
+        ).read_bytes()
+    assert (cd_root / "assets" / "logo.png").read_bytes() == (ROOT / "assets" / "logo.png").read_bytes()
+    assert (cd_root / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
+
 
 def test_branding_assets_present_and_valid() -> None:
     svg_path = ROOT / "assets" / "logo.svg"
@@ -337,6 +366,9 @@ def test_standing_rules_wording() -> None:
     files_to_scan = [
         *ALL_MANIFEST_PATHS,
         ROOT / "README.md",
+        ROOT / "claude-plugin" / "README.md",
+        ROOT / "claude-plugin" / ".claude-plugin" / "plugin.json",
+        ROOT / "claude-plugin" / ".mcp.json",
         *(ROOT / "skills" / name / "SKILL.md" for name in SKILL_NAMES),
     ]
 
