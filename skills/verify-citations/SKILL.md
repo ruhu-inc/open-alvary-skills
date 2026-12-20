@@ -28,14 +28,15 @@ Read and apply `../best-practices/SKILL.md` before issuing any tool calls. Enfor
 
 ## Step 4 — Verify Exact Quotes Strictly with `check_claim`
 
-- Use `check_claim` **strictly for exact quoted words** (at least 40 normalised characters, or the full words of the cited part) and status as of date, returning a publisher-signed `oa-receipt-1` receipt.
+- Use `check_claim` **strictly for exact quoted words** (at least 40 normalised characters, or the full words of the cited part) and status as of date, returning a publisher-signed `oa-receipt-1` receipt (or an `oa-receipt-2` receipt with status `matches_as_published` where a later law changed the words checked).
+- **Never mark `oa-receipt-2` (`matches_as_published`) as `Quote verified`:** a later law modified the provision after the published text was issued. Call `get_legal_changes` (or inspect `amending_anchor_id`), explain the unapplied amendment clearly, and classify the row as `Repealed / Amended`.
 - Remember that `check_claim` does **not** judge whether a provision supports a paraphrase and does not give legal advice.
 - If the draft contains a **paraphrase** (or a quote too short or too spread out for `check_claim`, triggering `quote_too_short` or `quote_too_spread`), fetch the exact text of the cited part with `get_anchor` or `retrieve_evidence` so the reader can compare the passage directly, and classify the row as `Paraphrase — read passage`.
 - Never mark a paraphrase as `Quote verified`.
 
 ## Step 5 — Check Legal Currentness and Relationships
 
-- For every resolved provision, run `check_currentness` (passing `as_of` and jurisdiction where applicable) and `get_relationships` to detect repeals, amendments, commencements, superseding enactments, or judicial treatments.
+- For every resolved provision, run `check_currentness` (passing `as_of` and jurisdiction where applicable), `get_relationships`, and `get_legal_changes` (with `locator` where applicable) to detect repeals, substitutions, wording amendments, `unapplied_changes`, commencements, superseding enactments, or judicial treatments.
 - If a multilingual instrument is cited, also call `list_expressions` to confirm the edition's language authority and prevailing-language rule.
 - If `check_currentness`, `get_source`, or `get_anchor` returns `withdrawn`, classify the row as `Withdrawn` and advise stopping use of that text immediately.
 
@@ -47,9 +48,9 @@ Present the audit results in a structured Markdown table with columns:
 
 Every row **must** use exactly one of these six fixed statuses:
 
-1. `Quote verified` — exact quoted words matched via `check_claim` (include `oa-receipt-1` summary, SHA-256 hash, official URL, and date checked) and no superseding repeal/amendment conflicts with the claim.
+1. `Quote verified` — exact quoted words matched via `check_claim` (`oa-receipt-1` summary, SHA-256 hash, official URL, and date checked) with no `unapplied_changes` or superseding repeal/amendment conflicting with the claim.
 2. `Paraphrase — read passage` — the draft paraphrases or summarises the provision (or quotes fewer than 40 normalised characters / a non-verbatim excerpt); provide the exact anchor reference, official URL, SHA-256 hash, and key text so the reader can check the wording.
-3. `Repealed / Amended` — `check_currentness` or `get_relationships` shows the provision or instrument has been repealed, amended, or superseded as of the relevant date; name the repealing or amending instrument and effective date.
+3. `Repealed / Amended` — `check_currentness`, `get_relationships`, `get_legal_changes`, or an `oa-receipt-2` (`matches_as_published`) receipt shows the provision or instrument has been repealed, amended, or superseded as of the relevant date; name the repealing or amending instrument, `amending_anchor_id` (if returned), and effective date.
 4. `Record without published text — check official copy` — Open Alvary catalogues the instrument as a record without a published text; provide the official URL so the reader can inspect the official text directly.
 5. `Withdrawn` — Open Alvary reports the record or text as `withdrawn`; advise stopping use of the withdrawn text immediately.
 6. `Not held in Open Alvary` — the instrument or part is not held in Open Alvary's current coverage (per `get_coverage`); verify directly against the official gazette or court publisher.

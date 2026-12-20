@@ -30,9 +30,11 @@ Read and apply `../best-practices/SKILL.md` before issuing any tool calls. Enfor
 Before relying on any statute, regulation, treaty, or judgment:
 
 - Call `get_relationships` to check reviewed repeals, amendments, commencements, superseding laws, enabling legislation, judicial treatments, and treaty ratification or domestication links.
+- Call `get_legal_changes` (passing `locator` for a specific provision and following `cursor` when paginated) to inspect reviewed substitutions, repeals, wording amendments, renumberings, and insertions affecting a source's text, and whether each published edition already incorporates them.
 - Call `check_currentness` on every cited provision (with `as_of` and jurisdiction when relevant) to confirm whether the provision is unchanged, superseded by a newer version, `withdrawn`, or `unavailable`, and whether it was in force and binding on the target date.
+- **Handle `unapplied_changes` explicitly:** if any returned passage or currentness result carries `unapplied_changes`, a later law changed its words after the published text was produced. Do not present those words as current law; inspect the referenced `amending_anchor_id` via `get_anchor` (or full history via `get_legal_changes`) and state the amendment provenance and inclusion status plainly.
 - When tracking recent updates to a law or jurisdiction, you may also inspect `list_changes` and `get_change` (remembering these record catalogue commits, not every change in a jurisdiction's law).
-- Note explicitly that absence of a recorded link or treatment means none is recorded in Open Alvary, not that none exists.
+- Note explicitly that absence of a recorded link, change, or treatment means none is recorded in Open Alvary, not that none exists or that the provision remains in force unaltered.
 
 ## Step 5 — Check Multilingual Editions and Language Authority
 

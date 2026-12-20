@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "open-alvary": {
+      "type": "http",
+      "url": "https://api.open.alvary.ai/mcp"
+    }
+  }
+}

@@ -41,6 +41,17 @@
       "optional_args": []
     },
     {
+      "name": "get_legal_changes",
+      "required_args": [
+        "source_id"
+      ],
+      "optional_args": [
+        "cursor",
+        "limit",
+        "locator"
+      ]
+    },
+    {
       "name": "get_relationships",
       "required_args": [
         "source_id"

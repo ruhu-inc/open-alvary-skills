@@ -27,6 +27,7 @@ Use this skill as the baseline rulebook whenever working with Open Alvary MCP to
 - **The official published copy always prevails** over any catalogue summary, excerpt, or AI output. State this clearly in substantive answers.
 - **Never invent citations, section numbers, dates, or quotations.** Never fill missing subsections, schedules, or treaty articles from model memory.
 - **Quote only the exact words returned** by `get_anchor`, `retrieve_evidence`, or `search_text`.
+- **Never present amended text as current law:** when any returned provision carries `unapplied_changes` (or when `check_claim` returns an `oa-receipt-2` receipt with status `matches_as_published`), a later law changed those words after the published text was captured. Call `get_legal_changes` (with `locator` where applicable) or read the referenced `amending_anchor_id`, and tell the user clearly that the published wording is not current.
 - **Never give legal advice.** Provide verified statutory, regulatory, treaty, or case-law text, provenance, and recorded status so the user or qualified legal counsel can apply it.
 
 ## 4. Handle `withdrawn` vs. `unavailable` Correctly
@@ -54,6 +55,7 @@ State clearly when Open Alvary cannot answer a request, including:
 - Legal advice, litigation strategy, contract drafting opinions, or applying law to private facts.
 - Unpublished bills, internal agency drafts, or secondary commentary not held in the catalogue.
 - Judging whether a free-form paraphrase is legally equivalent to a statute (`check_claim` checks exact quoted words only).
+- Verifying court hierarchy or comparative judicial authority where Open Alvary exposes no court-register or jurisdiction-detail MCP tool — explain the missing capability and abstain rather than guessing from search rank or model memory.
 
 ## 8. Route to the Appropriate Task Skill
 

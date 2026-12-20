@@ -23,9 +23,13 @@ This repository ships thin host manifests pointing to a single shared `skills/` 
 - **Claude Code:** Run `/plugin install open-alvary --marketplace ruhu-inc/open-alvary-skills` (Claude Code 2.1.275+, uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`), or follow the Claude steps at [https://open.alvary.ai/connect](https://open.alvary.ai/connect).
 - **Codex:** Install using `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json`, or run `codex mcp add open-alvary --url https://api.open.alvary.ai/mcp`.
 - **Antigravity:** Run `agy plugin install https://github.com/ruhu-inc/open-alvary-skills` (uses `plugin.json` and `mcp.json`; standalone `mcp_config.json` is also included).
-- **Additional host manifests (preview, pending live verification):**
-  - **Gemini CLI:** Create a free Starter API key at [https://open.alvary.ai/console/access](https://open.alvary.ai/console/access), set `export OPEN_ALVARY_API_KEY=YOUR_API_KEY`, and run `gemini extensions install https://github.com/ruhu-inc/open-alvary-skills` (uses `gemini-extension.json` and loads all three skills; Gemini CLI does not yet support OAuth CIMD).
+- **Additional host manifests & enterprise setup (preview, pending live verification):**
+  - **Microsoft 365 Copilot & Copilot Studio:** See [`clients/ENTERPRISE-SETUP.md`](clients/ENTERPRISE-SETUP.md) for Streamable HTTP + OAuth 2.0 setup guidance.
+  - **GitHub Copilot (VS Code):** Copy [`clients/vscode-copilot.mcp.json`](clients/vscode-copilot.mcp.json) to `.vscode/mcp.json` (`"type": "http"` remote Streamable HTTP).
+  - **Google Gemini Enterprise & Gemini App:** See [`clients/ENTERPRISE-SETUP.md`](clients/ENTERPRISE-SETUP.md) for Streamable HTTP + OAuth 2.0 setup guidance.
+  - **Gemini CLI:** Create a free Starter API key at [https://open.alvary.ai/console/keys](https://open.alvary.ai/console/keys), set `export OPEN_ALVARY_API_KEY=YOUR_API_KEY`, and run `gemini extensions install https://github.com/ruhu-inc/open-alvary-skills` (uses `gemini-extension.json` and loads all three skills; Gemini CLI does not yet support OAuth CIMD).
   - **Claude Cowork:** Uses `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`.
+  - **ChatGPT (Business / Enterprise):** Currently deferred pending OAuth client verification; see [`clients/ENTERPRISE-SETUP.md`](clients/ENTERPRISE-SETUP.md).
   - **Cursor:** Uses `.cursor-plugin/plugin.json` and `mcp.json`.
 - **Custom MCP clients:** Point any Streamable HTTP MCP client at `https://api.open.alvary.ai/mcp` (see [https://open.alvary.ai/docs/ai-tools](https://open.alvary.ai/docs/ai-tools)).
 

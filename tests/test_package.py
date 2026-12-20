@@ -49,7 +49,17 @@ FIXED_VERIFICATION_STATUSES = (
     "Not held in Open Alvary",
 )
 
-EXPLICIT_NON_TOOL_ALLOWLIST = frozenset({"as_of", "oa-receipt-1", "aa-*"})
+EXPLICIT_NON_TOOL_ALLOWLIST = frozenset(
+    {
+        "as_of",
+        "oa-receipt-1",
+        "oa-receipt-2",
+        "aa-*",
+        "unapplied_changes",
+        "amending_anchor_id",
+        "matches_as_published",
+    }
+)
 SNAKE_CASE_RE = re.compile(r"^[a-z][a-z0-9_]*_[a-z0-9_]*$")
 HTTP_STATUS_RE = re.compile(r"^\d{3}$")
 
@@ -262,6 +272,16 @@ def test_host_compatibility_manifests_parity() -> None:
     assert (cd_root / "assets" / "logo.png").read_bytes() == (ROOT / "assets" / "logo.png").read_bytes()
     assert (cd_root / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()
 
+    vscode_mcp = _load_json(ROOT / "clients" / "vscode-copilot.mcp.json")
+    assert vscode_mcp == {
+        "servers": {
+            "open-alvary": {
+                "type": "http",
+                "url": MCP_ENDPOINT,
+            }
+        }
+    }
+
 
 def test_branding_assets_present_and_valid() -> None:
     svg_path = ROOT / "assets" / "logo.svg"
@@ -296,7 +316,7 @@ def test_tools_snapshot_structure_and_ordering() -> None:
     assert snapshot["schema_version"] == 1
 
     tools = snapshot["tools"]
-    assert len(tools) == 13
+    assert len(tools) == 14
     names = [t["name"] for t in tools]
     assert names == sorted(names), "tools in contract/tools-snapshot.json must be in lexicographic order"
 
@@ -335,6 +355,12 @@ def test_skills_frontmatter_and_workflow_requirements() -> None:
     _, verify_body = _parse_frontmatter(ROOT / "skills" / "verify-citations" / "SKILL.md")
     for status in FIXED_VERIFICATION_STATUSES:
         assert f"`{status}`" in verify_body, f"verify-citations missing fixed status {status!r}"
+    for required_token in ("`get_legal_changes`", "`unapplied_changes`", "`oa-receipt-2`", "`matches_as_published`"):
+        assert required_token in verify_body, f"verify-citations missing {required_token}"
+
+    _, research_body = _parse_frontmatter(ROOT / "skills" / "legal-research" / "SKILL.md")
+    for required_token in ("`get_legal_changes`", "`unapplied_changes`", "`amending_anchor_id`"):
+        assert required_token in research_body, f"legal-research missing {required_token}"
 
 
 def test_skills_backticked_tokens_match_tools_snapshot() -> None:
@@ -369,6 +395,8 @@ def test_standing_rules_wording() -> None:
     files_to_scan = [
         *ALL_MANIFEST_PATHS,
         ROOT / "README.md",
+        ROOT / "clients" / "ENTERPRISE-SETUP.md",
+        ROOT / "clients" / "vscode-copilot.mcp.json",
         ROOT / "claude-plugin" / "README.md",
         ROOT / "claude-plugin" / ".claude-plugin" / "plugin.json",
         ROOT / "claude-plugin" / ".mcp.json",
