@@ -1,0 +1,34 @@
+README.md
+  h_137cc690990511 26-30,32
+claude-plugin/skills/best-practices/SKILL.md
+  h_137cc690990511 30,58
+claude-plugin/skills/legal-research/SKILL.md
+  h_137cc690990511 33,35,37
+claude-plugin/skills/verify-citations/SKILL.md
+  h_137cc690990511 31-32,39,51,53
+clients/ENTERPRISE-SETUP.md
+  h_137cc690990511 1-65
+clients/vscode-copilot.mcp.json
+  h_137cc690990511 1-8
+contract/tools-snapshot.json
+  h_137cc690990511 43-53
+skills/best-practices/SKILL.md
+  h_137cc690990511 30,58
+skills/legal-research/SKILL.md
+  h_137cc690990511 33,35,37
+skills/verify-citations/SKILL.md
+  h_137cc690990511 31-32,39,51,53
+tests/test_package.py
+  h_137cc690990511 52-62,275-284,319,358-363,398-399
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e16ec9b7508259082cc7551176fa228b51a1f22",
+  "prompts": {},
+  "humans": {
+    "h_137cc690990511": {
+      "author": "Ijidai Lassa <ijidai@cued.app>"
+    }
+  }
+}
